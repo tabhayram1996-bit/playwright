@@ -32,10 +32,4 @@ async function loginbanner(page,username,password,shouldBeVisible){
     await addItemToCart(page,"12345");
     })
 
-test('add item to cart',async({page})=>{
-    await page.goto("url");
-    await addItemToCart(page,"12345");
-    })
-
-
 }
