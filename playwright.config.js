@@ -21,9 +21,9 @@ export default defineConfig({
   /* Retry on CI only */
   retries: 0,
   /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : 3,
+  workers: process.env.CI ? 1 : 1,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter:[['list'],['dot'], ['html', {
+  reporter:[ ['html', {
     outputFolder: 'playwright-report',
     open: 'never'
   }],

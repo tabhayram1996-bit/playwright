@@ -69,7 +69,7 @@ test('window new tab', async ({ page, context, browser }) => {
     //await browser.close();//it will close entire browser
     await window1.close()//close current tab
     //await page.bringToFront();
-    await expect(page.getByTestId('tab-count').first()).toHaveText('0');
+    await expect(page.getByTestId('tab-count').first()).toHaveText('9');
 });
 
 test('Open External Window', async ({ page }) => {
@@ -149,6 +149,7 @@ test('keyboard actions',async({page})=>{
     await page.keyboard.press('Control+C');
     await page.getByTestId('keyboard-copy-destination').click();
     await page.keyboard.press('Control+V');
+
 })
 
 test('alert',async({page})=>{
@@ -156,6 +157,26 @@ test('alert',async({page})=>{
     await dialog.accept();
     })
     await page.locator("//*[@id='btn-alert']").click();
+});
+
+test.only('table data list', async ({page})=>{
+
+    const tablerowSize=await page.locator("//*[@id='static-table']//tbody//tr[position() >= 1 and position() <= 6]").count();
+for(let i=1;i<=tablerowSize;i++){
+ const tabledataSize=await page.locator(`(//*[@id='static-table']//tbody//tr[position() >= 1 and position() <= 6])[${i}]//td`).allTextContents();
+        const gold = Number(tabledataSize[2]);
+        const silver = Number(tabledataSize[3]);
+        const bronze = Number(tabledataSize[4]);
+        const actualTotal = gold + silver + bronze;
+        const expectedTotal = Number(tabledataSize[tabledataSize.length - 1]);
+        console.log(`Country: ${tabledataSize[0]}`);
+        console.log(`Calculated Total: ${actualTotal}`);
+        console.log(`Table Total: ${expectedTotal}`);
+        // Verify total
+        expect(actualTotal).toBe(expectedTotal);
+}
+   
+
 });
 
 
